@@ -64,6 +64,7 @@ Do not manually edit files in `cv/generated/`.
 
 ### Talks Rendering Rules (CV)
 Implemented in `scripts/sync-cv.mjs`:
+- Exclude co-author presentations from the CV's Talks section when `presenter` differs from `shared/profile.json`'s `identity.fullName`. An omitted presenter means a personal talk or discussant entry. Apply this filter only to the CV; preserve the website's talk list and keep the papers and awards in the CV.
 - Group by normalized title to avoid duplicate groups from punctuation/spacing typos.
 - `Conferences & Workshops` and `Invited Talks` use two-column tabular layout:
   - left column: conference details with date in margin via `\years{...}`

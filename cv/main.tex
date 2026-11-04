@@ -25,6 +25,13 @@
 \newcommand{\ind}{\leavevmode{\parindent=1em\indent}}
 \renewcommand*\footnoterule{}
 
+\newcommand{\workinprogresspaper}[1]{%
+    \begin{minipage}{\textwidth}
+    #1\\
+    \ind In preparation to submit at \textit{Management Science}
+    \end{minipage}%
+}
+
 \newcommand\award[1]{%
     \raisebox{-.17\height}{\includegraphics[height=0.8\baselineskip]{laurel.pdf}}%
     \hspace{1.5pt}
@@ -54,22 +61,25 @@
 
 \subsection*{Under Review}
 
-\textbf{The Coordination of Functionality Richness, First-party Content Quality, and Revenue-sharing on Digital Platforms}\\
+\textbf{Managing Functionality Investment in Platforms with Bundled Content}\\
 Zenan Chen, Soumya Sen\\
 \ind \textbf{Revise and resubmit} at \textit{Information Systems Research}
 
 \subsection*{Work-in-progress}
 
-\years{2025 -}
-\textbf{\href{https://arxiv.org/abs/2511.04050}{Lost in Thoughts: Revealing AI Reasoning Increases Trust but Crowds Out Unique Human Knowledge}} \\
-Zenan Chen, Ruijiang Gao, Yingzhi Liang
+\workinprogresspaper{\input{generated/working-paper-socratic-questioning.tex}}
 
 \medskip
 
+\workinprogresspaper{\input{generated/working-paper-lost-in-thoughts.tex}}
+
+\medskip
+
+\workinprogresspaper{
 \years{2023 -}
 \textbf{Would AI Replace Friends? \\ Examining the Impact of AI Interaction Frequency on Social Relationships} \\
-Zenan Chen, Teng Ye, Jason Chan \\
-
+Zenan Chen, Teng Ye, Jason Chan
+}
 
 
 

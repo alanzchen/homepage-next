@@ -158,7 +158,8 @@ function renderProfileSections(profile, publications) {
       ? `${award.title} (${award.description})`
       : award.title;
 
-    lines.push(`\\years{${escapeLatex(award.time)}}${escapeLatex(titleWithOptionalDescription)}\\\\`);
+    const lineBreak = award.detail ? "\\\\*" : "\\\\";
+    lines.push(`\\years{${escapeLatex(award.time)}}${escapeLatex(titleWithOptionalDescription)}${lineBreak}`);
     if (award.detail) {
       lines.push(`\\ind ${escapeLatex(award.detail)}  \\\\`);
     }
@@ -245,6 +246,43 @@ function renderProfileSections(profile, publications) {
   return lines;
 }
 
+function renderWorkingPaper({ working, awards = [] }) {
+  const title = `\\textbf{${escapeLatex(working.title)}}`;
+  const linkedTitle = working.url ? `\\href{${working.url}}{${title}}` : title;
+  const time = working.time.replace(/\s*-\s*Present$/i, " -");
+  const entryLines = [`\\years{${escapeLatex(time)}}${linkedTitle}`];
+
+  if (working.authors?.length) {
+    entryLines.push(escapeLatex(working.authors.join(", ")));
+  }
+
+  awards.forEach((award) => {
+    entryLines.push(`\\ind \\award{${escapeLatex(award)}}`);
+  });
+
+  return [
+    "\\begin{minipage}{\\textwidth}",
+    ...entryLines.map((line, index) => `${line}${index < entryLines.length - 1 ? "\\\\" : ""}`),
+    "\\end{minipage}",
+  ];
+}
+
+async function syncWorkingPapers() {
+  const researchDir = path.join(repoRoot, "data", "research");
+  const researchFiles = await listMdxFiles(researchDir);
+
+  await Promise.all(researchFiles.map(async (fileName) => {
+    const contents = await fs.readFile(path.join(researchDir, fileName), "utf8");
+    const { data } = matter(contents);
+    if (data.status !== "working" || !data.working?.title) {
+      return;
+    }
+
+    const slug = path.basename(fileName, ".mdx");
+    await writeTex(`working-paper-${slug}.tex`, renderWorkingPaper(data));
+  }));
+}
+
 function renderTalkSections(talks) {
   const lines = [];
 
@@ -287,6 +325,7 @@ function renderTalkSections(talks) {
   lines.push("\\renewcommand{\\arraystretch}{1.08}");
 
   sortedTalkGroups.forEach(([title, entries], groupIndex) => {
+    lines.push("\\begin{minipage}{\\textwidth}");
     lines.push(`\\textbf{${escapeLatex(title)}}\\\\`);
     lines.push("\\begin{tabularx}{\\textwidth}{@{}X@{\\hspace{0.4em}}>{\\raggedleft\\arraybackslash}p{4.8cm}@{}}");
 
@@ -300,6 +339,7 @@ function renderTalkSections(talks) {
     });
 
     lines.push("\\end{tabularx}");
+    lines.push("\\end{minipage}");
 
     if (groupIndex !== sortedTalkGroups.length - 1) {
       lines.push("");
@@ -341,6 +381,7 @@ function renderTalkSections(talks) {
   lines.push("\\renewcommand{\\arraystretch}{1.08}");
 
   invitedTitleGroups.forEach(([title, entries], groupIndex) => {
+    lines.push("\\begin{minipage}{\\textwidth}");
     lines.push(`\\textbf{${escapeLatex(title)}}\\\\`);
     lines.push("\\begin{tabularx}{\\textwidth}{@{}X@{\\hspace{0.4em}}>{\\raggedleft\\arraybackslash}p{4.8cm}@{}}");
 
@@ -354,6 +395,7 @@ function renderTalkSections(talks) {
     });
 
     lines.push("\\end{tabularx}");
+    lines.push("\\end{minipage}");
 
     if (groupIndex !== invitedTitleGroups.length - 1) {
       lines.push("");
@@ -461,19 +503,26 @@ async function main() {
   const publications = await loadPublications();
 
   const profileSections = renderProfileSections(profile, publications);
-  const talkSections = renderTalkSections(talks);
+  const ownerName = profile.identity.fullName.trim().toLowerCase();
+  const personalTalks = talks.filter((talk) => {
+    const presenter = talk.presenter?.trim().toLowerCase();
+    return !presenter || presenter === ownerName;
+  });
+  const talkSections = renderTalkSections(personalTalks);
   const sideProjectSection = renderSideProjects(profile);
 
   await Promise.all([
     writeTex("profile-sections.tex", profileSections),
     writeTex("talks.tex", talkSections),
     writeTex("side-projects.tex", sideProjectSection),
+    syncWorkingPapers(),
   ]);
 
   console.log("Generated CV includes:");
   console.log("- cv/generated/profile-sections.tex");
   console.log("- cv/generated/talks.tex");
   console.log("- cv/generated/side-projects.tex");
+  console.log("- cv/generated/working-paper-*.tex");
 }
 
 main().catch((error) => {

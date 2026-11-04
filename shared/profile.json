@@ -23,7 +23,7 @@
     "siteLabel": "zenan.ch"
   },
   "researchInterests": {
-    "topics": "Impacts of IS Artifacts Design and Usage, Digital Platforms",
+    "topics": "Human-AI Collaboration, Impacts of IS Artifacts Design and Usage, Digital Platforms",
     "methods": "Experiments, Econometrics, Causal Inference, Analytical Modeling"
   },
   "academicAppointments": [
@@ -60,6 +60,18 @@
     }
   ],
   "awards": [
+    {
+      "time": "2026",
+      "title": "Management Science Best IS Paper Award Finalist",
+      "description": "For papers published in 2023-2025",
+      "featuredOnWebsite": true
+    },
+    {
+      "time": "2026",
+      "title": "Best Student Paper Nominee @ CIST",
+      "description": "With Junyu Zhang",
+      "featuredOnWebsite": true
+    },
     {
       "time": "2024",
       "title": "Innovative Method Award @ this IS research",
