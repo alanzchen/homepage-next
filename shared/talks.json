@@ -1,5 +1,26 @@
 [
   {
+    "conference": "Workshop on Information Technologies and Systems (WITS)",
+    "title": "When the Answer Is a Question: AI Socratic Questioning against Online Misinformation",
+    "location": "Carcavelos, Portugal",
+    "date": "Dec 18, 2026",
+    "link": "https://witsconf.org/wits2026-program-schedule/",
+    "articlePath": "/project/socratic-questioning",
+    "linkLabel": "Program",
+    "presenter": "Zenan Chen"
+  },
+  {
+    "conference": "Workshop on e-Business (WeB)",
+    "title": "When the Answer Is a Question: AI Socratic Questioning against Online Misinformation",
+    "location": "Lisbon, Portugal",
+    "award": "Best Paper Nominee",
+    "date": "Dec 12, 2026",
+    "link": "https://sites.google.com/view/ebizworkshop-2026/program",
+    "articlePath": "/project/socratic-questioning",
+    "linkLabel": "Program",
+    "presenter": "Zenan Chen"
+  },
+  {
     "conference": "Conference in Information Systems and Technology (CIST)",
     "title": "When the Answer Is a Question: AI Socratic Questioning against Online Misinformation",
     "location": "San Francisco, California",
