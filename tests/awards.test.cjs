@@ -37,6 +37,8 @@ test("all award IDs resolve once, without inline award data", () => {
     assert.ok(title.trim() && time.trim());
     if (outcome) assert.ok(["nominee", "finalist", "runner-up", "winner"].includes(outcome));
   }
+  assert.deepEqual(resolveAwards(null), []);
+  assert.deepEqual(resolveAwards(undefined), []);
   assert.throws(() => getAward("unknown"), /Unknown award ID/);
 });
 

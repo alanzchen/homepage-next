@@ -18,7 +18,7 @@ import { IconExternalLink } from "../components/Icons";
 import { getResearchItemSortYear } from "../lib/research";
 import HomeStructuredData from "../components/HomeStructuredData";
 
-function ResearchAwards({ ids }: { ids?: string[] }) {
+function ResearchAwards({ ids }: { ids?: string[] | null }) {
   return <>{resolveAwards(ids).map((award) => (
     <p key={award.id} className="text-secondary">
       <Award {...formatResearchBadge(award)} />

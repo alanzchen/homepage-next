@@ -20,8 +20,9 @@ function getAward(id) {
   return award;
 }
 
-/** @param {readonly string[] | undefined} ids @returns {AwardRecord[]} */
-function resolveAwards(ids = []) {
+/** @param {readonly string[] | null | undefined} ids @returns {AwardRecord[]} */
+function resolveAwards(ids) {
+  if (ids === null || ids === undefined) return [];
   if (new Set(ids).size !== ids.length) throw new Error("Duplicate award reference in one list");
   return ids.map(getAward);
 }
