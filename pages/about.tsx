@@ -22,6 +22,7 @@ import misqLogo from "public/ventures/misq.png";
 
 import avatar from "public/avatar.png";
 import profileData from "shared/profile.json";
+import { formatAwardHeading, formatAwardNote, resolveAwards } from "shared/award-format";
 
 import { GetStaticProps } from "next";
 import { getActivities } from "../lib/strava";
@@ -70,7 +71,7 @@ const ventures = profileData.ventures.map((item) => ({
   link: item.link,
 }));
 
-const awards = profileData.awards.filter((award) => award.featuredOnWebsite);
+const awards = resolveAwards(profileData.featuredAwardIds);
 
 const seoTitle = `About | ${FullName}`;
 export const seoDesc =
@@ -152,13 +153,13 @@ export default function About({ activities }: { activities: ActivityType[] }) {
             <div className="flex flex-col w-full gap-8">
               <ul className={`flex flex-col gap-1`}>
                 {awards.map((award) => (
-                  <li className="" key={`${award.title}-${award.time}`}>
+                  <li className="" key={award.id}>
                     <div className="flex justify-between gap-2">
                       <div className="flex flex-col gap-px">
-                        <p>{award.title}</p>
-                        {award.description && <p className="text-sm text-secondary">{award.description}</p>}
+                        <p>{formatAwardHeading(award)}</p>
+                        {formatAwardNote(award) && <p className="text-sm text-secondary">{formatAwardNote(award)}</p>}
                       </div>
-                      <p className="text-secondary">{award.time}</p>
+                      <p className="shrink-0 text-right text-secondary">{award.time}</p>
                     </div>
                 </li>
                 ))}

@@ -12,10 +12,19 @@ import headshot from "../public/headshot.jpeg";
 import { FullName, SiteURL } from "./about";
 import { TalkList } from "./talks";
 import Award from "../components/Award";
+import { formatResearchBadge, resolveAwards } from "../shared/award-format";
 import { talks } from "../data/talks";
 import { IconExternalLink } from "../components/Icons";
 import { getResearchItemSortYear } from "../lib/research";
 import HomeStructuredData from "../components/HomeStructuredData";
+
+function ResearchAwards({ ids }: { ids?: string[] }) {
+  return <>{resolveAwards(ids).map((award) => (
+    <p key={award.id} className="text-secondary">
+      <Award {...formatResearchBadge(award)} />
+    </p>
+  ))}</>;
+}
 
 const ownAuthorNames = new Set([FullName, `Zenan "Alan" Chen`, "Zenan Alan Chen"]);
 const lighterHoverLinkClass = "transition-colors hover:text-secondary";
@@ -156,13 +165,7 @@ export default function Home({ posts, projects, publications }: HomeProps) {
                         {coauthorLine && (
                           <p className="text-secondary italic">{coauthorLine}</p>
                         )}
-                        {project.awards &&
-                          project.awards.map((award: string) => (
-                            <p key={award} className="text-secondary">
-                              <Award award={award} />
-                            </p>
-                          ))
-                        }
+                        <ResearchAwards ids={project.awardIds} />
                       </div>
                       {/* <Link href={`/project/${project.slug}`}>
                         {project.slug === "tracklib" && <TracklibGraphic />}
@@ -206,13 +209,7 @@ export default function Home({ posts, projects, publications }: HomeProps) {
                           <p className="text-primary"><i>{publication.publication?.journal}</i>{ publication.publication?.forthcoming && ", Forthcoming"}</p>
                         )
                         }
-                        {publication.awards &&
-                          publication.awards.map((award: string) => (
-                            <p key={award} className="text-secondary">
-                              <Award award={award} />
-                            </p>
-                          ))
-                        }
+                        <ResearchAwards ids={publication.awardIds} />
                         <span>
                           {publication.publication?.media_coverage && "Media coverage: "}
                           {publication.publication?.media_coverage && publication.publication.media_coverage.map((media, index) => (
@@ -268,7 +265,7 @@ export const getStaticProps: GetStaticProps = async () => {
         getResearchItemSortYear(b.working!.time) -
         getResearchItemSortYear(a.working!.time)
     )
-    .map((item) => pick(item, ["slug", "status", "working", "awards"]));
+    .map((item) => pick(item, ["slug", "status", "working", "awardIds"]));
 
   const publications = allResearchItems
     .filter((item) => item.status === "published" && item.publication)
@@ -278,7 +275,7 @@ export const getStaticProps: GetStaticProps = async () => {
         getResearchItemSortYear(a.publication!.publishedAt)
     )
     .map((item) =>
-      pick(item, ["slug", "status", "publication", "awards"])
+      pick(item, ["slug", "status", "publication", "awardIds"])
     );
 
   return {

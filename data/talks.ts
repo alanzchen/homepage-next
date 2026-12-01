@@ -12,7 +12,7 @@ export interface Talk {
   articlePath?: string;
   link?: string;
   linkLabel?: string;
-  award?: string;
+  awardId?: string;
   invited?: boolean;
   discussant?: boolean;
   // Keeps this conference at the top of the filter list.

@@ -17,6 +17,7 @@ Shared profile/talk metadata lives in:
 
 - `shared/profile.json`
 - `shared/talks.json`
+- Award definitions: `shared/awards.json`; layout-specific rendering: `shared/award-format.js`.
 - `data/research/*.mdx` published-item frontmatter
 
 Commands:

@@ -13,7 +13,7 @@
     "conference": "Workshop on e-Business (WeB)",
     "title": "When the Answer Is a Question: AI Socratic Questioning against Online Misinformation",
     "location": "Lisbon, Portugal",
-    "award": "Best Paper Nominee",
+    "awardId": "web-best-paper-2026",
     "date": "Dec 12, 2026",
     "link": "https://sites.google.com/view/ebizworkshop-2026/program",
     "articlePath": "/project/socratic-questioning",
@@ -24,7 +24,7 @@
     "conference": "Conference in Information Systems and Technology (CIST)",
     "title": "When the Answer Is a Question: AI Socratic Questioning against Online Misinformation",
     "location": "San Francisco, California",
-    "award": "Best Student Paper Nominee",
+    "awardId": "cist-best-student-paper-2026",
     "date": "Nov 1, 2026",
     "link": "https://cist2026.github.io/program/",
     "articlePath": "/project/socratic-questioning",
@@ -115,7 +115,7 @@
     "conference": "Workshop on Information Technologies and Systems (WITS)",
     "title": "Design Considerations of Information Systems Artifacts and Digital Platforms",
     "location": "Online",
-    "award": "Best Dissertation Award",
+    "awardId": "wits-best-dissertation-2023",
     "date": "Dec 13, 2023",
     "authors": [
       "Zenan Chen"
@@ -164,7 +164,7 @@
   {
     "conference": "Workshop on e-Business (WeB)",
     "title": "Large Language Model In Creative Work",
-    "award": "Best Completed Research Paper Runner-up",
+    "awardId": "web-best-completed-paper-2023",
     "link": "https://credsverse.com/credentials/982584eb-2d56-47a5-b604-d0e7ef6b5eea",
     "location": "Online",
     "date": "Dec 9, 2023",
@@ -215,7 +215,7 @@
   {
     "conference": "Conference in Information Systems and Technology (CIST)",
     "title": "Large Language Model In Creative Work",
-    "award": "Best Student Paper Award Runner-up",
+    "awardId": "cist-best-student-paper-2023",
     "location": "Phoenix, Arizona",
     "date": "Oct 14, 2023",
     "articlePath": "/publication/gen-ai"
@@ -237,7 +237,7 @@
   {
     "conference": "International Conference on Information Systems (ICIS)",
     "title": "Less is Not Always More: Investigating the Impact of Block Intensity and Immediacy of Social Media Blockers on Productivity",
-    "award": "Best Paper in General IS Track",
+    "awardId": "icis-general-track-best-paper-2022",
     "location": "Copenhagen, Denmark",
     "date": "Dec 13, 2022",
     "link": "https://aisel.aisnet.org/icis2022/general_is/general_is/1/",
@@ -272,7 +272,7 @@
   {
     "conference": "Workshop on Information Technologies and Systems (WITS)",
     "title": "Less is Not Always More: Investigating the Impact of Block Intensity and Immediacy of Social Media Blockers on Productivity",
-    "award": "Best Student Paper Award",
+    "awardId": "wits-best-student-paper-2022",
     "location": "Copenhagen, Denmark",
     "date": "Dec 14, 2022",
     "link": "https://witsconf.org/wits2022-awards/",

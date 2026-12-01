@@ -4,6 +4,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
+import {
+  formatAwardHeading, formatAwardNote, formatResearchCvAward,
+  formatTalkAward, getAward, resolveAwards,
+} from "../shared/award-format.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -69,7 +73,7 @@ function writeTex(fileName, lines) {
 
 function renderProfileSections(profile, publications) {
   const lines = [];
-  const { identity, cvHeader, academicAppointments, education, researchInterests, awards } = profile;
+  const { identity, cvHeader, academicAppointments, education, researchInterests, awardIds } = profile;
 
   lines.push("%----------------------------------------------------------------------------------------");
   lines.push("%\tCONTACT AND GENERAL INFORMATION");
@@ -153,10 +157,10 @@ function renderProfileSections(profile, publications) {
   lines.push("");
   lines.push("\\section*{Awards}");
 
-  awards.forEach((award) => {
-    const titleWithOptionalDescription = award.description
-      ? `${award.title} (${award.description})`
-      : award.title;
+  resolveAwards(awardIds).forEach((award) => {
+    const heading = formatAwardHeading(award);
+    const note = formatAwardNote(award);
+    const titleWithOptionalDescription = note ? `${heading} (${note})` : heading;
 
     const lineBreak = award.detail ? "\\\\*" : "\\\\";
     lines.push(`\\years{${escapeLatex(award.time)}}${escapeLatex(titleWithOptionalDescription)}${lineBreak}`);
@@ -246,7 +250,7 @@ function renderProfileSections(profile, publications) {
   return lines;
 }
 
-function renderWorkingPaper({ working, awards = [] }) {
+function renderWorkingPaper({ working, awardIds }) {
   const title = `\\textbf{${escapeLatex(working.title)}}`;
   const linkedTitle = working.url ? `\\href{${working.url}}{${title}}` : title;
   const time = working.time.replace(/\s*-\s*Present$/i, " -");
@@ -256,7 +260,7 @@ function renderWorkingPaper({ working, awards = [] }) {
     entryLines.push(escapeLatex(working.authors.join(", ")));
   }
 
-  awards.forEach((award) => {
+  resolveAwards(awardIds).map(formatResearchCvAward).forEach((award) => {
     entryLines.push(`\\ind \\award{${escapeLatex(award)}}`);
   });
 
@@ -331,8 +335,8 @@ function renderTalkSections(talks) {
 
     entries.forEach((talk, index) => {
       const formattedDate = talk.parsedDate ? monthLabel(talk.parsedDate) : talk.date;
-      const awardSuffix = talk.award
-        ? `\\newline\\hspace*{1em}\\award{${escapeLatex(talk.award)}}`
+      const awardSuffix = talk.awardId
+        ? `\\newline\\hspace*{1em}\\award{${escapeLatex(formatTalkAward(getAward(talk.awardId)))}}`
         : "";
       const rowEnd = index === entries.length - 1 ? "\\\\" : "\\\\[2pt]";
       lines.push(`\\years{${escapeLatex(formattedDate)}}${escapeLatex(talk.conference)}${awardSuffix} & ${escapeLatex(talk.location)} ${rowEnd}`);
@@ -449,7 +453,7 @@ async function loadPublications() {
         description: publication.description || "",
         authors: Array.isArray(publication.authors) ? publication.authors : [],
         url: publication.url || "",
-        awards: Array.isArray(data.awards) ? data.awards : [],
+        awards: resolveAwards(data.awardIds).map(formatResearchCvAward),
         forthcoming: Boolean(publication.forthcoming),
         journal: publication.journal || "",
         media_coverage: Array.isArray(publication.media_coverage)
@@ -478,7 +482,7 @@ async function loadPublications() {
       description: data.description || "",
       authors: Array.isArray(data.authors) ? data.authors : [],
       url: data.url || "",
-      awards: Array.isArray(data.awards) ? data.awards : [],
+      awards: resolveAwards(data.awardIds).map(formatResearchCvAward),
       forthcoming: Boolean(data.forthcoming),
       journal: data.journal || "",
       media_coverage: Array.isArray(data.media_coverage) ? data.media_coverage : [],

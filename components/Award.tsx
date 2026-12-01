@@ -1,14 +1,12 @@
 import LaurelIcon from "./LaurelIcon";
 
 interface AwardProps {
-  award: string;
+  title: string;
+  venue?: string;
   className?: string;
 }
 
-export default function Award({ award, className = "" }: AwardProps) {
-  const venueSeparator = award.lastIndexOf(" @ ");
-  const title = venueSeparator === -1 ? award : award.slice(0, venueSeparator);
-  const venue = venueSeparator === -1 ? null : award.slice(venueSeparator + 3);
+export default function Award({ title, venue, className = "" }: AwardProps) {
 
   return (
     <span

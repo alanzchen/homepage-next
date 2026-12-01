@@ -46,7 +46,13 @@ This repository hosts `zenan.ch`, a personal website/portfolio/blog built with N
 ### Source Files
 - Profile/about metadata: `shared/profile.json`
 - Talks metadata: `shared/talks.json`
+- Award definitions: `shared/awards.json`; layout-specific rendering: `shared/award-format.js`.
 - Publication metadata: `data/publication/*.mdx` frontmatter
+
+### Award visibility and formatting
+- Define each distinction once in `shared/awards.json`. Reference its ID explicitly in a talk's `awardId` or research frontmatter's `awardIds`. A paper-level award does not apply to every presentation of that paper.
+- `shared/profile.json` lists curated CV Awards in `awardIds` and About's Selected Awards in `featuredAwardIds`. Do not change those lists as a side effect of adding a badge to a talk or project.
+- Use the shared formatters: talks omit redundant venue text, project/publication cards use a short label and independent venue/year line, and About and the CV use full labels. Grants and fellowships can live in the catalog without a research or talk link.
 
 ### CV Generation Pipeline
 - Generator script: `scripts/sync-cv.mjs`

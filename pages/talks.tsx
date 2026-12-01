@@ -6,6 +6,7 @@ import { ChevronUpDownIcon, CheckIcon } from '@heroicons/react/24/outline';
 import { NextSeo } from "next-seo";
 import { FullName, SiteURL } from "./about";
 import Award from "../components/Award";
+import { formatTalkAward, getAward } from "../shared/award-format";
 import AwardCountBadge from "../components/AwardCountBadge";
 import ConferenceCountBadge from "../components/ConferenceCountBadge";
 import { talks, type Talk } from "../data/talks";
@@ -39,7 +40,7 @@ function getConferenceStats(allTalks: Talk[]): ConferenceStat[] {
     };
 
     currentConference.totalTalkCount += 1;
-    currentConference.awardCount += talk.award ? 1 : 0;
+    currentConference.awardCount += talk.awardId ? 1 : 0;
     currentConference.pinned = currentConference.pinned || Boolean(talk.pinned);
     currentConference.includeInFilter = currentConference.includeInFilter || !talk.invited || Boolean(talk.pinned);
     conferenceMap.set(talk.conference, currentConference);
@@ -111,9 +112,9 @@ export function TalkList(talks: Talk[], headingLevel: "h3" | "h4" = "h3") {
               {talk.presenter && !talk.authors?.includes(talk.presenter) && (
                 <p className="text-secondary">Presenter: {talk.presenter}</p>
               )}
-              {talk.award &&
+              {talk.awardId &&
                 <p className="text-secondary">
-                  <Award award={talk.award} />
+                  <Award title={formatTalkAward(getAward(talk.awardId))} />
                 </p>
               }
               <p className="text-secondary">
@@ -170,7 +171,7 @@ export default function Talks() {
 
   const totalTalks = talks.length;
   const invitedTalksCount = talks.filter(talk => talk.invited).length;
-  const awardsCount = talks.filter(talk => talk.award).length;
+  const awardsCount = talks.filter(talk => talk.awardId).length;
 
   const getCountForFilter = (conference: string) => {
     if (conference === ALL_TALKS) {

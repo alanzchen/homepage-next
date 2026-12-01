@@ -1,0 +1,136 @@
+[
+  {
+    "id": "management-science-best-is-paper-2026",
+    "title": "Management Science Best IS Paper Award Finalist",
+    "time": "2026",
+    "description": "For papers published in 2023-2025",
+    "outcome": "finalist"
+  },
+  {
+    "id": "web-best-paper-2026",
+    "title": "Best Paper Nominee",
+    "time": "2026",
+    "venue": "Workshop on e-Business (WeB)",
+    "shortVenue": "WeB",
+    "outcome": "nominee"
+  },
+  {
+    "id": "cist-best-student-paper-2026",
+    "title": "Best Student Paper Nominee",
+    "time": "2026",
+    "venue": "Conference in Information Systems and Technology (CIST)",
+    "shortVenue": "CIST",
+    "description": "With Junyu Zhang",
+    "outcome": "nominee"
+  },
+  {
+    "id": "this-is-research-innovative-method-2024",
+    "title": "Innovative Method Award",
+    "time": "2024",
+    "venue": "this IS research",
+    "outcome": "winner"
+  },
+  {
+    "id": "informs-dissertation-2024",
+    "title": "INFORMS ISS Nunamaker-Chen Dissertation Award",
+    "time": "2024",
+    "description": "2nd Runner-up",
+    "outcome": "runner-up"
+  },
+  {
+    "id": "wits-best-dissertation-2023",
+    "title": "Best Dissertation Award",
+    "time": "2023",
+    "venue": "Workshop on Information Technologies and Systems (WITS)",
+    "shortVenue": "WITS",
+    "outcome": "winner"
+  },
+  {
+    "id": "web-best-completed-paper-2023",
+    "title": "Best Completed Research Paper Runner-up",
+    "time": "2023",
+    "venue": "Workshop on e-Business (WeB)",
+    "shortVenue": "WeB",
+    "outcome": "runner-up"
+  },
+  {
+    "id": "cist-best-student-paper-2023",
+    "title": "Best Student Paper Runner-up",
+    "time": "2023",
+    "venue": "Conference in Information Systems and Technology (CIST)",
+    "shortVenue": "CIST",
+    "outcome": "runner-up"
+  },
+  {
+    "id": "icis-general-track-best-paper-2022",
+    "title": "Best Paper Award",
+    "time": "2022",
+    "venue": "International Conference on Information Systems (ICIS), General Track",
+    "shortVenue": "ICIS",
+    "shortTitle": "Best Paper in General IS Track",
+    "outcome": "winner"
+  },
+  {
+    "id": "icis-best-conference-paper-2022",
+    "title": "Best Conference Paper Nominee",
+    "time": "2022",
+    "venue": "International Conference on Information Systems (ICIS)",
+    "shortVenue": "ICIS",
+    "outcome": "nominee"
+  },
+  {
+    "id": "wits-best-student-paper-2022",
+    "title": "Best Student Paper Award",
+    "time": "2022",
+    "venue": "Workshop on Information Technologies and Systems (WITS)",
+    "shortVenue": "WITS",
+    "prize": "$1,000",
+    "outcome": "winner"
+  },
+  {
+    "id": "china-bridge-first-place-2021",
+    "title": "First Place",
+    "time": "2021",
+    "venue": "China Bridge Case Competition",
+    "description": "$6,000",
+    "detail": "As Faculty Mentor, I coached a team of 4 undergraduate students.",
+    "outcome": "winner"
+  },
+  {
+    "id": "carlson-dissertation-fellowship-2022",
+    "title": "Carlson School of Management Dissertation Fellowship",
+    "time": "2022",
+    "description": "$28,000",
+    "detail": "Selectively awarded to top students within Carlson School of Management"
+  },
+  {
+    "id": "doctoral-international-travel-fellowship-2021-22",
+    "title": "Ph.D. Student International Travel Fellowship",
+    "time": "2021 - 22",
+    "description": "$1,000, $1,200"
+  },
+  {
+    "id": "deans-research-grant-2020",
+    "title": "Dean's Small Research Grant",
+    "time": "2020",
+    "description": "$3,000"
+  },
+  {
+    "id": "doctoral-domestic-travel-fellowship-2019-22",
+    "title": "Ph.D. Student Domestic Travel Fellowship",
+    "time": "2019 - 22",
+    "description": "$750"
+  },
+  {
+    "id": "doctoral-summer-fellowship-2018-22",
+    "title": "Ph.D. Summer Research Fellowship",
+    "time": "2018 - 22",
+    "description": "$5,000"
+  },
+  {
+    "id": "cuhksz-undergraduate-research-award-2017",
+    "title": "Undergraduate Research Award, CUHK(SZ)",
+    "time": "2017",
+    "outcome": "winner"
+  }
+]

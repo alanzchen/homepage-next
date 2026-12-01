@@ -85,7 +85,7 @@ export const ResearchItem = defineDocumentType(() => ({
       required: true,
     },
     legacySlugs: { type: "list", of: { type: "string" }, required: false },
-    awards: { type: "list", of: { type: "string" }, required: false },
+    awardIds: { type: "list", of: { type: "string" }, required: false },
     working: { type: "nested", of: WorkingResearch, required: false },
     publication: { type: "nested", of: PublicationResearch, required: false },
   },

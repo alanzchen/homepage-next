@@ -59,104 +59,37 @@
       "cvDegree": "Bachelor of Business Administration (Applied Economics)"
     }
   ],
-  "awards": [
-    {
-      "time": "2026",
-      "title": "Management Science Best IS Paper Award Finalist",
-      "description": "For papers published in 2023-2025",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2026",
-      "title": "Best Student Paper Nominee @ CIST",
-      "description": "With Junyu Zhang",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2024",
-      "title": "Innovative Method Award @ this IS research",
-      "featuredOnWebsite": false
-    },
-    {
-      "time": "2024",
-      "title": "INFORMS ISS Nunamaker-Chen Dissertation Award",
-      "description": "2nd Runner-up",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2023",
-      "title": "Best Dissertation Award @ WITS",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2023",
-      "title": "Best Completed Research Paper Runner-up @ WeB",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2023",
-      "title": "Best Student Paper Runner-up @ CIST",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2022",
-      "title": "Best Paper Award @ ICIS, General Track",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2022",
-      "title": "Best Conference Paper Nominee @ ICIS",
-      "featuredOnWebsite": false
-    },
-    {
-      "time": "2022",
-      "title": "Best Student Paper Award @ WITS",
-      "description": "$1,000",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2021",
-      "title": "First Place @ China Bridge Case Competition",
-      "description": "$6,000",
-      "detail": "As Faculty Mentor, I coached a team of 4 undergraduate students.",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2022",
-      "title": "Carlson School of Management Dissertation Fellowship",
-      "description": "$28,000",
-      "detail": "Selectively awarded to top students within Carlson School of Management",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2021 - 22",
-      "title": "Ph.D. Student International Travel Fellowship",
-      "description": "$1,000, $1,200",
-      "featuredOnWebsite": false
-    },
-    {
-      "time": "2020",
-      "title": "Dean's Small Research Grant",
-      "description": "$3,000",
-      "featuredOnWebsite": true
-    },
-    {
-      "time": "2019 - 22",
-      "title": "Ph.D. Student Domestic Travel Fellowship",
-      "description": "$750",
-      "featuredOnWebsite": false
-    },
-    {
-      "time": "2018 - 22",
-      "title": "Ph.D. Summer Research Fellowship",
-      "description": "$5,000",
-      "featuredOnWebsite": false
-    },
-    {
-      "time": "2017",
-      "title": "Undergraduate Research Award, CUHK(SZ)",
-      "featuredOnWebsite": false
-    }
+  "awardIds": [
+    "management-science-best-is-paper-2026",
+    "cist-best-student-paper-2026",
+    "this-is-research-innovative-method-2024",
+    "informs-dissertation-2024",
+    "wits-best-dissertation-2023",
+    "web-best-completed-paper-2023",
+    "cist-best-student-paper-2023",
+    "icis-general-track-best-paper-2022",
+    "icis-best-conference-paper-2022",
+    "wits-best-student-paper-2022",
+    "china-bridge-first-place-2021",
+    "carlson-dissertation-fellowship-2022",
+    "doctoral-international-travel-fellowship-2021-22",
+    "deans-research-grant-2020",
+    "doctoral-domestic-travel-fellowship-2019-22",
+    "doctoral-summer-fellowship-2018-22",
+    "cuhksz-undergraduate-research-award-2017"
+  ],
+  "featuredAwardIds": [
+    "management-science-best-is-paper-2026",
+    "cist-best-student-paper-2026",
+    "informs-dissertation-2024",
+    "wits-best-dissertation-2023",
+    "web-best-completed-paper-2023",
+    "cist-best-student-paper-2023",
+    "icis-general-track-best-paper-2022",
+    "wits-best-student-paper-2022",
+    "china-bridge-first-place-2021",
+    "carlson-dissertation-fellowship-2022",
+    "deans-research-grant-2020"
   ],
   "sideProjects": [
     {
